@@ -4,7 +4,6 @@ Portfólio com os sites que desenvolvi para clientes reais, desafios de empresas
 Feito com HTML, CSS e JavaScript puros, com animação 3D em Three.js. Não precisa de build.
 
 - Firebase: https://portifolio-flavio-3273e-5ddc3.web.app
-- Vercel: https://portifolio-flavio-orpin.vercel.app
 
 ## Onde editar
 
@@ -22,8 +21,10 @@ npm run dev
 
 ## Publicar
 
-- **Vercel:** publica sozinha a cada push na `master`.
-- **Firebase:** precisa do comando abaixo.
+O GitHub publica sozinho no Firebase a cada merge na `master` (`.github/workflows/firebase-hosting.yml`).
+Precisa do secret `FIREBASE_SERVICE_ACCOUNT_PORTIFOLIO_FLAVIO_3273E` no repositório.
+
+Para publicar à mão, ou para atualizar também as regras do Firestore:
 
 ```bash
 npm install -g firebase-tools
