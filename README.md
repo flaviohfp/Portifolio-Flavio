@@ -1,46 +1,32 @@
 # Portfólio · Flávio Henrique
 
-Portfólio profissional com os sites que desenvolvi para clientes reais, projetos em andamento e estudos do SENAI.
-Feito com **Next.js (export estático)** e **Firebase** (Hosting, Firestore e Analytics).
+Portfólio com os sites que desenvolvi para clientes reais, desafios de empresas e projetos do SENAI.
+Feito com HTML, CSS e JavaScript puros, com animação 3D em Three.js. Não precisa de build.
 
-## Rodar localmente
-
-```bash
-npm install
-npm run dev
-```
+- Firebase: https://portifolio-flavio-3273e-5ddc3.web.app
+- Vercel: https://portifolio-flavio-orpin.vercel.app
 
 ## Onde editar
 
 | O quê | Arquivo |
 | --- | --- |
-| Projetos, links, contatos, skills, processo | `app/data.ts` |
-| Layout da página | `app/page.tsx` |
-| Visual (cores, animações, responsivo) | `app/globals.css` |
-| Firebase (config, analytics, formulário) | `lib/firebase.ts` |
-| Prints dos projetos | `public/projects/*.jpg` (1440×900) |
-| Foto | `public/flavio-henrique.webp` |
+| Textos, projetos, contatos e visual | `site/index.html` |
+| Animação 3D e efeitos de scroll | `site/cena.js` |
+| Imagens, fontes e vídeo | `site/` |
 
-Para adicionar um site novo, coloque o print em `public/projects/` e acrescente um item em `liveProjects` (ou em `labProjects`, se ainda estiver em desenvolvimento).
+## Rodar localmente
 
-## Firebase
+```bash
+npm run dev
+```
 
-- **Formulário de contato:** grava na coleção `contatos` do Firestore. As mensagens são lidas pelo console do Firebase (Firestore → `contatos`). As regras em `firestore.rules` permitem só criar mensagens válidas; ninguém lê ou apaga pelo site.
-- **Analytics:** visitas e cliques em projetos/links (`data-track`) aparecem no Google Analytics do projeto.
+## Publicar
 
-## Publicar no Firebase Hosting
-
-O site publicado é o da pasta `site/` (HTML, CSS e JavaScript puros, sem build).
-O projeto Next.js acima é a versão anterior e não é mais publicado no Firebase.
-
-- Textos e projetos: `site/index.html`
-- Animação 3D: `site/cena.js`
-- Vídeo do estacionamento: `site/estacionamento.mp4`
+- **Vercel:** publica sozinha a cada push na `master`.
+- **Firebase:** precisa do comando abaixo.
 
 ```bash
 npm install -g firebase-tools
 firebase login
 npm run deploy
 ```
-
-Depois de publicado: https://portifolio-flavio-3273e-5ddc3.web.app
