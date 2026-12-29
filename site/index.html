@@ -15,34 +15,37 @@
 <style>
 @font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--red:#d92a18;--blue:#1733ff;--ice:#e9edf5}
+/* --u: tamanho base do texto; cresce em monitores grandes e leva o layout junto */
+:root{color-scheme:dark;--u:clamp(17px,min(.85vw,1.55vh),26px);--max:calc(var(--u)*73);--red:#d92a18;--blue:#1733ff;--ice:#e9edf5}
 *{box-sizing:border-box;min-width:0}
-html{background:#000}
-body{margin:0;background:#000;color:#fff;font:400 17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+html{background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font:400 var(--u)/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,5.2vw,72px)}
+h2{font-size:clamp(min(30px,9.4vw),5.2vw,4.25em)}
 p{margin:0}ul,ol{margin:0;padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.25em}
 :focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
-.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.w{width:min(var(--max),100% - 40px);margin-inline:auto}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fff;color:#000;font-weight:600;text-decoration:none}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:2;pointer-events:none}
 .up{position:relative;z-index:3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:10px max(20px,(100% - 1240px)/2);font-weight:500;font-size:15px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:10px max(20px,(100% - var(--max))/2);font-weight:500;font-size:.88em}
 nav a{text-decoration:none;padding:11px 0}nav a:first-child{margin-right:auto;font-weight:600}
 nav{transition:transform .35s,background .35s}nav.solid{background:#000}nav.off:not(:focus-within){transform:translateY(-110%)}
 nav a:hover{text-decoration:underline}
+@media(max-width:340px){nav{gap:11px;font-size:14px}}
 #inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 0 36px}
-h1{font-size:min(14.4vw,34svh,230px);line-height:.98;letter-spacing:-.05em;position:relative;z-index:1}
+h1{font-size:min(14.4vw,34svh,13.5em);line-height:.98;letter-spacing:-.05em;position:relative;z-index:1}
 h1 span{display:block}h1 span+span{text-align:right}
 .lead{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between;margin-top:32px}
 .lead p{max-width:34em}.lead div{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:700px){h1 span+span{text-align:left}#inicio{padding-bottom:28px}.lead{margin-top:20px}}
+@media(max-height:500px) and (orientation:landscape){#inicio{padding:56px 0 16px}h1{font-size:min(11vw,22svh)}h1 span+span{text-align:left}.lead{margin-top:14px;flex-wrap:nowrap;gap:20px}.lead p{font-size:15px;line-height:1.4}.lead div{flex:none}.lead .btn{min-height:46px;padding:0 18px}}
 </style>
 <nav aria-label="Principal"><a href="#inicio">flavio.dev</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -56,7 +59,7 @@ h1 span{display:block}h1 span+span{text-align:right}
 <style>
 #manifesto{height:260svh}
 #manifesto>div{z-index:3;position:sticky;top:0;height:100svh;display:grid;align-items:center}
-#manifesto p{font:800 clamp(29px,5.9vw,84px)/1.12 Unbounded,sans-serif;letter-spacing:-.035em}
+#manifesto p{font:800 min(max(min(29px,8.2vw),5.9vw),9svh,4.95em)/1.12 Unbounded,sans-serif;letter-spacing:-.035em}
 @media (prefers-reduced-motion:reduce){#manifesto{height:auto}}
 </style>
 <section id="manifesto" data-scene="manifesto"><div><p class="w up">Cuido do processo inteiro, da conversa com o cliente até o site no ar. Hoje, quatro projetos meus são usados por empresas e profissionais de verdade.</p></div></section>
@@ -68,13 +71,14 @@ h1 span{display:block}h1 span+span{text-align:right}
 .proj .w{display:grid;gap:30px 56px}
 .shot{display:block;perspective:1300px}
 .shot img{width:100%;border-radius:14px;box-shadow:0 40px 90px #0007;transform-origin:50% 100%;will-change:transform}
-.proj h3{font-size:clamp(34px,5vw,68px);overflow-wrap:normal}
+.proj h3{font-size:clamp(min(34px,10.5vw),5vw,4em);overflow-wrap:normal}
 .proj .k{font-weight:600;margin:12px 0 16px}
-.proj li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:16px;line-height:1.45}
-.proj ul{margin:20px 0 16px}.tech{font-size:15px}
+.proj li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:.94em;line-height:1.45}
+.proj ul{margin:20px 0 16px}.tech{font-size:.88em}
 .proj .btn{background:var(--t);color:var(--c);margin-top:22px}
-@media(min-width:960px){.proj .w{grid-template-columns:1.35fr 1fr;align-items:center}}
-@media(min-width:960px) and (min-height:760px){.proj{position:sticky;top:0}}
+@media(orientation:landscape){.shot{max-width:125svh}}
+@media(min-width:960px),(min-width:640px) and (orientation:landscape){.proj .w{grid-template-columns:1.35fr 1fr;align-items:center}}
+@media(min-width:1280px) and (min-height:760px),(min-width:960px) and (min-height:900px){.proj{position:sticky;top:0}}
 </style>
 <div id="projetos" class="up">
 <div class="phead"><div class="w"><h2>Sites reais, clientes reais.</h2><p>Todos estão no ar e são usados no dia a dia por quem me contratou. Toque na tela para abrir o site de verdade.</p></div></div>
@@ -86,13 +90,13 @@ h1 span{display:block}h1 span+span{text-align:right}
 #desafios>.w>p{max-width:36em;margin-top:22px}
 .ch{display:grid;gap:26px 56px;padding:56px 0;border-top:2px solid #07080c}
 .ch:first-of-type{margin-top:64px}
-.ch h3{font-size:clamp(23px,2.7vw,36px);margin:6px 0 14px}
-.ch .o{font-weight:600}.ch img{width:100%;border-radius:12px;box-shadow:0 24px 50px #07080c33}
+.ch h3{font-size:clamp(min(23px,7.4vw),2.7vw,2.1em);margin:6px 0 14px}
+.ch .o{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ch img{width:100%;border-radius:12px;box-shadow:0 24px 50px #07080c33}
 .ch li{padding:4px 0 4px 20px;position:relative}.ch li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
 .ch ul{margin:14px 0}
-.vid{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:9/16;margin-inline:auto;border-radius:18px;background:#000;box-shadow:0 24px 50px #07080c33}
-.prize{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:3px 14px;margin-left:8px}
-@media(min-width:900px){.ch{grid-template-columns:1fr 1fr;align-items:center}.ch.n{align-items:start}}
+.vid{display:block;width:100%;max-width:min(380px,50svh);height:auto;aspect-ratio:9/16;margin-inline:auto;border-radius:18px;background:#000;box-shadow:0 24px 50px #07080c33}
+.prize{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:3px 14px}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){.ch{grid-template-columns:1fr 1fr;align-items:center}.ch.n{align-items:start}}
 </style>
 <section id="desafios" class="up"><div class="w">
 <h2>Competições e desafios de empresas.</h2>
@@ -112,14 +116,17 @@ h1 span{display:block}h1 span+span{text-align:right}
 <style>
 #processo{height:420svh}
 #processo>div{z-index:3;position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding:76px 0 32px}
-#processo h2{font-size:clamp(25px,3.6vw,50px);margin-bottom:26px;max-width:13em}
-#processo ol{max-width:560px}
+#processo h2{font-size:clamp(25px,3.6vw,2.95em);margin-bottom:26px;max-width:13em}
+#processo ol{max-width:33em}
 #processo li{display:grid;grid-template-rows:auto 0fr;opacity:.42;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .4s;border-top:2px solid #fff}
-#processo li h3{font-size:clamp(20px,2.6vw,34px);padding:12px 0}
+#processo li h3{font-size:clamp(20px,2.6vw,2em);padding:12px 0}
 #processo li p{overflow:hidden}
 #processo li.on{grid-template-rows:auto 1fr;opacity:1}#processo li.on p{padding-bottom:16px}
-@media(min-width:900px){#processo>div{align-items:center}}
-@media (prefers-reduced-motion:reduce){#processo,#processo>div{height:auto}#processo li{opacity:1;grid-template-rows:auto 1fr}#processo>div{padding-top:52svh}}
+/* mesma proporção usada em cena.js (port): deitado, texto à esquerda e balões à direita */
+@media(min-aspect-ratio:9/10){#processo>div{align-items:center}#processo .w>*{max-width:min(33em,56%)}}
+@media(max-height:500px) and (orientation:landscape){#processo>div{padding:12px 0}#processo h2{font-size:min(25px,6.4svh);margin-bottom:10px}#processo li h3{font-size:min(20px,5.4svh);padding:6px 0}#processo li p{font-size:15px;line-height:1.4}#processo li.on p{padding-bottom:8px}#processo .w>*{max-width:60%}}
+@media (prefers-reduced-motion:reduce){#processo,#processo>div{height:auto}#processo>div{min-height:100svh}#processo li{opacity:1;grid-template-rows:auto 1fr}}
+@media (prefers-reduced-motion:reduce) and (max-aspect-ratio:9/10){#processo>div{padding-top:52svh}}
 </style>
 <section id="processo" data-scene="processo"><div><div class="w up">
 <h2>Do primeiro papo ao site no ar.</h2>
@@ -132,11 +139,11 @@ h1 span{display:block}h1 span+span{text-align:right}
 <style>
 #sobre{padding:20svh 0 12svh}
 #sobre .g{display:grid;gap:40px 72px}
-#sobre img{width:100%;max-width:470px;border-radius:26px}
+#sobre img{width:100%;max-width:min(27.6em,65svh);border-radius:26px}
 #sobre h2{margin-bottom:28px}
 .eu{margin:0}.eu div{padding:20px 0;border-top:2px solid #fff}
-.eu dt{font:700 clamp(19px,2vw,25px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em}.eu dd{margin:8px 0 0;max-width:34em}
-@media(min-width:900px){#sobre .g{grid-template-columns:.8fr 1fr;align-items:center}#sobre h2{font-size:clamp(34px,4.1vw,58px)}}
+.eu dt{font:700 clamp(19px,2vw,1.47em)/1.2 Unbounded,sans-serif;letter-spacing:-.02em}.eu dd{margin:8px 0 0;max-width:34em}
+@media(min-width:700px),(min-width:640px) and (orientation:landscape){#sobre .g{grid-template-columns:.8fr 1fr;align-items:center;gap:40px clamp(32px,5vw,72px)}#sobre h2{font-size:clamp(26px,4.1vw,3.4em)}}
 </style>
 <section id="sobre" data-scene="sobre"><div class="w up">
 <div class="g"><img src="flavio.jpg" alt="Flávio Henrique sorrindo, de braços cruzados" width="821" height="1218"><div>
@@ -152,7 +159,7 @@ h1 span{display:block}h1 span+span{text-align:right}
 <style>
 #contato{min-height:100svh;padding:46svh 0 36px}
 #contato .g{display:grid;gap:40px 72px}
-#contato h2{font-size:clamp(33px,6.4vw,92px);margin-bottom:36px}
+#contato h2{font-size:clamp(min(33px,10.5vw),6.4vw,5.4em);margin-bottom:36px}
 fieldset{border:0;padding:0;margin:0 0 20px}legend,label.f{font-weight:600;display:block;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}
@@ -160,9 +167,13 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend,label.f{font-weight:600;displ
 .chips input:checked+span{background:#fff;color:#000}.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 #contato input[type=text],textarea{width:100%;font:inherit;color:#000;background:#fff;border:0;border-radius:14px;padding:14px 16px;margin-bottom:18px}
 textarea{min-height:110px;resize:vertical;display:block}
-.links li{padding:13px 0;border-top:2px solid #fff;overflow-wrap:anywhere}.links b{display:block;font-weight:600}
-footer{margin-top:72px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
-@media(min-width:900px){#contato .g{grid-template-columns:1.2fr 1fr}}
+.links a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.links li{padding:12px 0 4px;border-top:2px solid #fff;overflow-wrap:anywhere}.links b{display:block;font-weight:600}
+footer{margin-top:72px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;font-size:.88em}
+@media(max-width:340px){.btn{padding:0 20px}}
+@media(min-width:900px),(min-width:640px) and (orientation:landscape){#contato .g{grid-template-columns:1.2fr 1fr}}
+/* celular deitado: colunas alinhadas pelo topo, para a imagem aparecer junto com o título */
+@media(max-height:500px) and (orientation:landscape){.proj .w,.ch,#sobre .g{align-items:start}.proj{padding:64px 0 40px}}
 </style>
 <section id="contato" data-scene="contato"><div class="w up">
 <h2>Tem um projeto em mente? Bora tirar do papel.</h2>
