@@ -30,11 +30,17 @@ Para adicionar um site novo, coloque o print em `public/projects/` e acrescente 
 
 ## Publicar no Firebase Hosting
 
+O site publicado é o da pasta `site/` (HTML, CSS e JavaScript puros, sem build).
+O projeto Next.js acima é a versão anterior e não é mais publicado no Firebase.
+
+- Textos e projetos: `site/index.html`
+- Animação 3D: `site/cena.js`
+- Vídeo do estacionamento: `site/estacionamento.mp4`
+
 ```bash
 npm install -g firebase-tools
 firebase login
 npm run deploy
 ```
 
-`npm run deploy` gera o build em `out/` e publica o site `portifolio-flavio-3273e-5ddc3` junto com as regras do Firestore.
 Depois de publicado: https://portifolio-flavio-3273e-5ddc3.web.app

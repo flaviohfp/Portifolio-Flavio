@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Flávio Henrique, desenvolvedor web</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Desenvolvedor web. Sites, lojas virtuais, agendas online e painéis.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://portifolio-flavio-3273e-5ddc3.web.app/">
+<meta property="og:title" content="Flávio Henrique, desenvolvedor web">
+<meta property="og:description" content="Desenvolvedor web. Sites, lojas virtuais, agendas online e painéis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://portifolio-flavio-3273e-5ddc3.web.app/">
+<meta property="og:image" content="https://portifolio-flavio-3273e-5ddc3.web.app/flavio.jpg">
+<style>
+@font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--red:#d92a18;--blue:#1733ff;--ice:#e9edf5}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;background:#000;color:#fff;font:400 17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5.2vw,72px)}
+p{margin:0}ul,ol{margin:0;padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#fff;color:#000;font-weight:600;text-decoration:none}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.up{position:relative;z-index:3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:10px max(20px,(100% - 1240px)/2);font-weight:500;font-size:15px}
+nav a{text-decoration:none;padding:11px 0}nav a:first-child{margin-right:auto;font-weight:600}
+nav{transition:transform .35s,background .35s}nav.solid{background:#000}nav.off:not(:focus-within){transform:translateY(-110%)}
+nav a:hover{text-decoration:underline}
+#inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 0 36px}
+h1{font-size:min(14.4vw,34svh,230px);line-height:.98;letter-spacing:-.05em;position:relative;z-index:1}
+h1 span{display:block}h1 span+span{text-align:right}
+.lead{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between;margin-top:32px}
+.lead p{max-width:34em}.lead div{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){h1 span+span{text-align:left}#inicio{padding-bottom:28px}.lead{margin-top:20px}}
+</style>
+<nav aria-label="Principal"><a href="#inicio">flavio.dev</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main>
+<section id="inicio" data-scene="hero"><div class="w">
+<h1><span>Flávio</span> <span>Henrique</span></h1>
+<div class="lead up"><p>Desenvolvedor web. Faço sites, lojas virtuais, agendas online e painéis. Disponível para novos projetos.</p>
+<div><a class="btn" href="#projetos">Ver projetos</a><a class="btn line" href="#contato">Fale comigo</a></div></div>
+</div></section>
+
+<style>
+#manifesto{height:260svh}
+#manifesto>div{z-index:3;position:sticky;top:0;height:100svh;display:grid;align-items:center}
+#manifesto p{font:800 clamp(29px,5.9vw,84px)/1.12 Unbounded,sans-serif;letter-spacing:-.035em}
+@media (prefers-reduced-motion:reduce){#manifesto{height:auto}}
+</style>
+<section id="manifesto" data-scene="manifesto"><div><p class="w up">Cuido do processo inteiro, da conversa com o cliente até o site no ar. Hoje, quatro projetos meus são usados por empresas e profissionais de verdade.</p></div></section>
+
+<style>
+.phead{background:#000;padding:18svh 0 12svh}
+.phead p{max-width:36em;margin-top:22px}
+.proj{min-height:100svh;display:grid;align-items:center;padding:84px 0 56px;background:var(--c);color:var(--t);overflow:clip}
+.proj .w{display:grid;gap:30px 56px}
+.shot{display:block;perspective:1300px}
+.shot img{width:100%;border-radius:14px;box-shadow:0 40px 90px #0007;transform-origin:50% 100%;will-change:transform}
+.proj h3{font-size:clamp(34px,5vw,68px);overflow-wrap:normal}
+.proj .k{font-weight:600;margin:12px 0 16px}
+.proj li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:16px;line-height:1.45}
+.proj ul{margin:20px 0 16px}.tech{font-size:15px}
+.proj .btn{background:var(--t);color:var(--c);margin-top:22px}
+@media(min-width:960px){.proj .w{grid-template-columns:1.35fr 1fr;align-items:center}}
+@media(min-width:960px) and (min-height:760px){.proj{position:sticky;top:0}}
+</style>
+<div id="projetos" class="up">
+<div class="phead"><div class="w"><h2>Sites reais, clientes reais.</h2><p>Todos estão no ar e são usados no dia a dia por quem me contratou. Toque na tela para abrir o site de verdade.</p></div></div>
+<div id="plist"></div>
+</div>
+
+<style>
+#desafios{background:var(--ice);color:#07080c;padding:16svh 0 8svh}
+#desafios>.w>p{max-width:36em;margin-top:22px}
+.ch{display:grid;gap:26px 56px;padding:56px 0;border-top:2px solid #07080c}
+.ch:first-of-type{margin-top:64px}
+.ch h3{font-size:clamp(23px,2.7vw,36px);margin:6px 0 14px}
+.ch .o{font-weight:600}.ch img{width:100%;border-radius:12px;box-shadow:0 24px 50px #07080c33}
+.ch li{padding:4px 0 4px 20px;position:relative}.ch li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.ch ul{margin:14px 0}
+.vid{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:9/16;margin-inline:auto;border-radius:18px;background:#000;box-shadow:0 24px 50px #07080c33}
+.prize{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:3px 14px;margin-left:8px}
+@media(min-width:900px){.ch{grid-template-columns:1fr 1fr;align-items:center}.ch.n{align-items:start}}
+</style>
+<section id="desafios" class="up"><div class="w">
+<h2>Competições e desafios de empresas.</h2>
+<p>Projetos feitos em hackathons, em desafios propostos por empresas e no curso técnico do SENAI.</p>
+<article class="ch"><img src="central.jpg" alt="Tela da Central de Atendimento com conversas de WhatsApp" loading="lazy" width="581" height="325"><div>
+<p class="o">Hackased, desafio da IXC <span class="prize">2º lugar</span></p><h3>Central de Atendimento Multicanal</h3>
+<p>Jurados da IXC nos desafiaram a resolver um problema antigo da empresa. Criamos uma central que reúne WhatsApp, Instagram, Facebook e Telegram em um único painel.</p>
+<ul><li>Perfis de atendente e gestor</li><li>Conversas de todos os canais em um só lugar</li><li>Histórico com filtros e estatísticas por canal</li></ul><p class="tech">HTML, CSS, JavaScript, Bootstrap</p></div></article>
+<article class="ch"><img src="vale.jpg" alt="Tela de acesso do Vale Smart Route" loading="lazy" width="1170" height="656"><div>
+<p class="o">Grand Prix SENAI, desafio da Vale</p><h3>Vale Smart Route</h3>
+<p>Roteirização inteligente em tempo real para operações industriais da Vale, com acesso por cargo e mapa de simulação da frota.</p>
+<ul><li>Painéis para despacho, operação e manutenção</li><li>Simulação de rotas e chamados no mapa</li><li>Autenticação e dados em tempo real com Firebase</li></ul><p class="tech">React, TypeScript, Firebase, Gemini, shadcn/ui</p></div></article>
+<article class="ch"><video class="vid" id="video-estacionamento" controls playsinline preload="metadata" poster="estacionamento.jpg" width="1080" height="1920" aria-label="Vídeo que mostra como funciona o Estacionamento Inteligente"><source src="estacionamento.mp4" type="video/mp4"></video><div><p class="o">SENAI, IoT com ESP32, projeto em grupo</p><h3>Estacionamento Inteligente</h3><p>Painel web servido pela própria ESP32. Mostra em tempo real se cada vaga está livre ou ocupada, a partir de sensores ultrassônicos.</p>
+<ul><li>Leitura de sensores HC-SR04</li><li>API REST na ESP32</li><li>Painel atualizado em tempo real</li></ul><p class="tech">C++, ESP32, HTML, JavaScript</p></div></article>
+</div></section>
+
+<style>
+#processo{height:420svh}
+#processo>div{z-index:3;position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;padding:76px 0 32px}
+#processo h2{font-size:clamp(25px,3.6vw,50px);margin-bottom:26px;max-width:13em}
+#processo ol{max-width:560px}
+#processo li{display:grid;grid-template-rows:auto 0fr;opacity:.42;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .4s;border-top:2px solid #fff}
+#processo li h3{font-size:clamp(20px,2.6vw,34px);padding:12px 0}
+#processo li p{overflow:hidden}
+#processo li.on{grid-template-rows:auto 1fr;opacity:1}#processo li.on p{padding-bottom:16px}
+@media(min-width:900px){#processo>div{align-items:center}}
+@media (prefers-reduced-motion:reduce){#processo,#processo>div{height:auto}#processo li{opacity:1;grid-template-rows:auto 1fr}#processo>div{padding-top:52svh}}
+</style>
+<section id="processo" data-scene="processo"><div><div class="w up">
+<h2>Do primeiro papo ao site no ar.</h2>
+<ol><li class="on"><h3>Escuta</h3><p>Converso direto com o cliente para entender o negócio, a dor real e o que precisa funcionar no dia a dia.</p></li>
+<li><h3>Desenho</h3><p>Transformo a conversa em telas, fluxos e tarefas claras, pensando primeiro em quem vai usar.</p></li>
+<li><h3>Construção</h3><p>Desenvolvo site, painel e banco de dados, usando IA para acelerar e revisar.</p></li>
+<li><h3>Publicação</h3><p>Coloco no ar, ajusto com o feedback do cliente e continuo dando suporte depois da entrega.</p></li></ol>
+</div></div></section>
+
+<style>
+#sobre{padding:20svh 0 12svh}
+#sobre .g{display:grid;gap:40px 72px}
+#sobre img{width:100%;max-width:470px;border-radius:26px}
+#sobre h2{margin-bottom:28px}
+.eu{margin:0}.eu div{padding:20px 0;border-top:2px solid #fff}
+.eu dt{font:700 clamp(19px,2vw,25px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em}.eu dd{margin:8px 0 0;max-width:34em}
+@media(min-width:900px){#sobre .g{grid-template-columns:.8fr 1fr;align-items:center}#sobre h2{font-size:clamp(34px,4.1vw,58px)}}
+</style>
+<section id="sobre" data-scene="sobre"><div class="w up">
+<div class="g"><img src="flavio.jpg" alt="Flávio Henrique sorrindo, de braços cruzados" width="821" height="1218"><div>
+<h2>Curiosidade que virou profissão.</h2>
+<dl class="eu">
+<div><dt>Sempre fui curioso</dt><dd>Desde pequeno eu queria entender como sites e softwares funcionavam.</dd></div>
+<div><dt>Estudei no SENAI</dt><dd>Curso técnico em Desenvolvimento de Sistemas, com conclusão em 2026.</dd></div>
+<div><dt>Fui além das aulas</dt><dd>Comecei a atender clientes e a entender o negócio de cada um.</dd></div>
+<div><dt>Hoje entrego projetos reais</dt><dd>Sites, lojas e painéis que fazem parte da rotina de empresas.</dd></div>
+</dl></div></div>
+</div></section>
+
+<style>
+#contato{min-height:100svh;padding:46svh 0 36px}
+#contato .g{display:grid;gap:40px 72px}
+#contato h2{font-size:clamp(33px,6.4vw,92px);margin-bottom:36px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend,label.f{font-weight:600;display:block;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px #fff}
+.chips input:checked+span{background:#fff;color:#000}.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+#contato input[type=text],textarea{width:100%;font:inherit;color:#000;background:#fff;border:0;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+textarea{min-height:110px;resize:vertical;display:block}
+.links li{padding:13px 0;border-top:2px solid #fff;overflow-wrap:anywhere}.links b{display:block;font-weight:600}
+footer{margin-top:72px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
+@media(min-width:900px){#contato .g{grid-template-columns:1.2fr 1fr}}
+</style>
+<section id="contato" data-scene="contato"><div class="w up">
+<h2>Tem um projeto em mente? Bora tirar do papel.</h2>
+<div class="g"><form id="form"><fieldset><legend>O que você precisa?</legend><div class="chips" id="chips"></div></fieldset>
+<label class="f" for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name">
+<label class="f" for="mensagem">Conte um pouco sobre o projeto</label><textarea id="mensagem"></textarea>
+<a class="btn" id="zap" href="https://wa.me/5549999251022">Continuar no WhatsApp</a></form>
+<ul class="links"><li><b>WhatsApp</b><a href="https://wa.me/5549999251022?text=Ol%C3%A1%20Fl%C3%A1vio!%20Vi%20seu%20portf%C3%B3lio.">(49) 99925-1022</a></li>
+<li><b>E-mail</b><a href="mailto:flaviopradela26@gmail.com">flaviopradela26@gmail.com</a></li>
+<li><b>GitHub</b><a href="https://github.com/flaviohfp">github.com/flaviohfp</a></li></ul></div>
+<footer><span>© 2026 Flávio Henrique Furlanetto Pradela</span><a href="#inicio">Voltar ao topo</a></footer>
+</div></section>
+</main>
+
+<script>
+{ // ---------- conteúdo dos projetos: edite aqui ----------
+const P=[
+{n:'Dispemaq',img:'dispemaq',c:'#f47a26',t:'#140800',u:'dispemaq-fe9ef.web.app',k:'Loja virtual e painel, peças para máquinas pesadas',d:'Loja completa de peças para linha amarela, com catálogo multimarcas, carrinho, conta do cliente e um painel para a equipe gerenciar tudo sem depender de programador.',l:['Busca por peça, código ou máquina e filtros por marca','Checkout com Mercado Pago e frete calculado no servidor','Painel: produtos, pedidos, clientes, banners e logística','Cloud Functions com webhooks e regras de segurança'],s:'JavaScript, Vite, Firebase, Cloud Functions, Firestore, Mercado Pago'},
+{n:'Unity Laser',img:'unity',c:'#15110a',t:'#f0c670',u:'unitylaser.com.br',k:'Site institucional e catálogo, Guaporé/RS',d:'Presença digital premium para uma empresa de gravação e corte a laser: catálogo de personalizados, galeria de trabalhos e pedidos de orçamento pelo site.',l:['Catálogo e galeria gerenciados pelo próprio cliente','Orçamento e contato rápido por WhatsApp','SEO local, sitemap e headers de segurança (CSP)','Identidade escura e dourada alinhada à marca'],s:'React, TypeScript, Tailwind, Firebase, Vercel'},
+{n:'Silvana Furlanetto',img:'silvana',c:'#f7bfdc',t:'#3a0b28',u:'silvanapenteados-d4cb0.web.app',k:'Reservas por evento e financeiro, penteados de prenda',d:'Reservas de penteados por rodeio: as clientes escolhem o evento e a categoria, e a Silvana organiza reservas, pagamentos e lucro em um painel próprio.',l:['Agenda de rodeios com reserva por categoria e CTG','Painel com status, horários combinados e pagamentos','Receitas, despesas e lucro por rodeio e mês','Portfólio de fotos gerenciado pelo painel'],s:'HTML, CSS, JavaScript, Firestore, Firebase Auth, Hosting'},
+{n:'Maria Hoffmann',img:'maria',c:'#43261a',t:'#fdf3e4',u:'portifolio-maria-hoffmann.vercel.app',k:'Portfólio profissional, social media',d:'Portfólio editorial que transformou um PDF em um site rápido, elegante e responsivo para apresentar serviços e cases.',l:['Layout editorial com tipografia refinada','Galerias com ampliação de imagens','Zero dependências: carrega rápido em qualquer celular','Publicado na Vercel com validação de build'],s:'HTML, CSS, JavaScript, Vercel'}];
+document.getElementById('plist').innerHTML=P.map(p=>`<article class="proj" style="--c:${p.c};--t:${p.t}"><div class="w"><a class="shot" href="https://${p.u}" aria-label="Abrir o site ${p.n}"><img src="${p.img}.jpg" alt="Página inicial do site ${p.n}" width="1374" height="840"></a><div><h3>${p.n}</h3><p class="k">${p.k}</p><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tech">${p.s}</p><a class="btn" href="https://${p.u}">Visitar o site</a></div></div></article>`).join('');
+document.getElementById('chips').innerHTML=['Site institucional','Loja virtual','Sistema ou painel','Agendamento online','Outro'].map((x,i)=>`<label><input type="radio" name="tipo" id="tipo${i}" value="${x}"${i?'':' checked'}><span>${x}</span></label>`).join('');
+const F=document.getElementById('form'),upd=()=>{const n=nome.value.trim(),m=mensagem.value.trim(),t=F.querySelector(':checked').value;
+zap.href='https://wa.me/5549999251022?text='+encodeURIComponent(`Olá, Flávio! ${n?`Sou ${n}. `:''}Vi seu portfólio e preciso de: ${t}.${m?'\n\n'+m:''}`)};
+const {nome,mensagem,zap}=Object.fromEntries(['nome','mensagem','zap'].map(i=>[i,document.getElementById(i)]));
+F.addEventListener('input',upd);F.addEventListener('change',upd);F.addEventListener('submit',e=>{e.preventDefault();zap.click()});upd();
+}
+</script>
+<script src="three.min.js"></script><script src="lenis.min.js"></script>
+<script src="cena.js"></script>
+</body></html>

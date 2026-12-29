@@ -10,7 +10,7 @@
     "build": "next build && node scripts/export-to-dist.mjs",
     "start": "npx serve out",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern out",
-    "deploy": "npm run build && firebase deploy --only hosting:portifolio-flavio-3273e-5ddc3,firestore:rules"
+    "deploy": "firebase deploy --only hosting:portifolio-flavio-3273e-5ddc3"
   },
   "dependencies": {
     "firebase": "^12.4.0",
