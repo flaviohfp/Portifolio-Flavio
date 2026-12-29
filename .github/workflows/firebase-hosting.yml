@@ -1,0 +1,45 @@
+# Publica a pasta site/ no Firebase Hosting quando algo entra na master.
+name: Publicar no Firebase
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - firebase.json
+      - .firebaserc
+      - .github/workflows/firebase-hosting.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar o site
+        env:
+          CHAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PORTIFOLIO_FLAVIO_3273E }}
+        run: |
+          if [ -z "$CHAVE" ]; then
+            echo "::error::Falta o secret FIREBASE_SERVICE_ACCOUNT_PORTIFOLIO_FLAVIO_3273E no GitHub."
+            exit 1
+          fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          (umask 077; printf '%s' "$CHAVE" > "$GOOGLE_APPLICATION_CREDENTIALS")
+          unset CHAVE
+          npx --yes firebase-tools@16.0.1 deploy --only hosting:portifolio-flavio-3273e-5ddc3 --project portifolio-flavio-3273e --non-interactive

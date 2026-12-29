@@ -17,14 +17,26 @@ const POSE={
  contato:{bg:[217,42,24],l:[[-.52,.5,.26,.35],[0,.54,.3,-.2],[.52,.5,.26,-.35],[-.26,.52,.3,.12],[.26,.52,.3,-.12],[.76,.46,.24,.2]],p:[[-.78,.72,.26,.35],[0,.52,.38,-.2],[.78,.74,.26,-.35],[-.46,.46,.4,.12],[.46,.46,.4,-.12],[.1,.93,.18,.2]]}
 };
 const secs=q('[data-scene]').map(el=>({el,k:el.dataset.scene}));
-let vw,vh,port;
-const measure=()=>{vw=innerWidth;vh=innerHeight;port=vw/vh<.9;for(const s of secs){s.a=s.el.getBoundingClientRect().top+scrollY;s.b=Math.max(s.a+1,s.a+s.el.offsetHeight-vh)}};
+const $=s=>document.querySelector(s),stage=$('#stage');
+// ch: altura do palco 3D, que não muda quando a barra do navegador some no celular
+let vw,vh,ch,port,tight,zone={};
+// espaço livre (em px) onde os balões de cada cena cabem sem cobrir texto nem menu
+const zones=()=>{
+ const hero=$('#inicio').getBoundingClientRect().top,nav=$('nav').offsetHeight,[s1,s2]=q('h1 span').map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()});
+ const lead=$('.lead').getBoundingClientRect().top-hero,left=getComputedStyle(q('h1 span')[1]).textAlign!=='right';
+ const h1=$('h1').getBoundingClientRect().top-hero;
+ zone.hero=port?[0,nav,vw,h1]:left?[Math.max(s1.right,s2.right)+12,nav,vw-8,lead]:[s1.right+12,nav,vw-8,s2.top-hero+s2.height*.12];
+ const box=$('#processo>div').getBoundingClientRect(),h=$('#processo h2').getBoundingClientRect(),ol=$('#processo ol').getBoundingClientRect();
+ zone.processo=port?[0,20,vw,h.top-box.top]:[ol.right+20,20,vw-8,vh-20];
+ zone.contato=[0,14,vw,$('#contato h2').getBoundingClientRect().top-$('#contato').getBoundingClientRect().top];
+};
+const measure=()=>{vw=innerWidth;vh=innerHeight;ch=stage.clientHeight||vh;port=vw/vh<.9;tight=vw<1400;zones();for(const s of secs){s.a=s.el.getBoundingClientRect().top+scrollY;s.b=Math.max(s.a+1,s.a+s.el.offsetHeight-vh)}};
 measure();
 
 // ---------- 3D ----------
 let R,scene,cam,B=[];
 try{
- R=new THREE.WebGLRenderer({canvas:document.getElementById('stage'),antialias:true,alpha:true});
+ R=new THREE.WebGLRenderer({canvas:stage,antialias:true,alpha:true});
  R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,60);cam.position.z=10;
  // estúdio de luz refletido no vinil
@@ -58,9 +70,9 @@ try{
  add(balloon(br,.34,BLUE));add(balloon(br.map(p=>[-p[0],p[1]]),.34,BLUE));
  add(balloon([[0,1.25],[0,.2]],.5,ICE,{metal:1}),balloon([[.12,-.35],[.12,-.8],[-.3,-1.3]],.44,ICE,{metal:1,taper:1}));
 }catch(e){R=null;console.warn('Sem WebGL, seguindo sem 3D',e)}
-const size=()=>{measure();if(!R)return;R.setPixelRatio(Math.min(devicePixelRatio,port?1.75:2));R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix()};
+const size=()=>{measure();if(!R)return;R.setPixelRatio(Math.min(devicePixelRatio,port?1.75:2));R.setSize(vw,ch,false);cam.aspect=vw/ch;cam.updateProjectionMatrix()};
 size();let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW||matchMedia('(pointer:fine)').matches){lastW=innerWidth;size()}});
-addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+addEventListener('load',measure);document.fonts?.ready.then(measure);new ResizeObserver(measure).observe(document.body);
 
 // ---------- texto e telas ----------
 const mp=document.querySelector('#manifesto p');
@@ -96,12 +108,23 @@ const frame=now=>{
   const hid=proj.getBoundingClientRect().top<=0&&chal.getBoundingClientRect().bottom>=vh;
   if(!hid){
    if(Math.abs(k-kNow)>.002){kNow=k;for(const b of B)for(const m of b.m)m.userData.fill(k)}
-   const hh=Math.tan(17.5*Math.PI/180)*10,hw=hh*vw/vh,u=Math.min(hh,hw);
+   const hh=Math.tan(17.5*Math.PI/180)*10,hw=hh*vw/ch,u=Math.min(hh,hw),px1=2*hh/ch;
+   // pose em unidades da cena 3D, já encaixada no espaço livre
+   const at=(key,ps,j)=>{
+    let[x,y0,s,r]=ps[j];const z=zone[key];
+    if(tight&&j>2&&(key==='hero'||key==='sobre'))x*=1.3;
+    let X=x*hw,Y=y0*hh,Z=s*u;
+    if(z&&(j<3||key==='contato')){
+     const zw=Math.max(60,z[2]-z[0]),zh=Math.max(60,z[3]-z[1]),cx=((z[0]+z[2])/vw-1)*hw,cy=(1-(z[1]+z[3])/ch)*hh;
+     if(key==='contato'){const m=Math.min(1,zh*px1/4/((port?.4:.3)*u));X*=m;Z*=m;Y=cy+(Y-(port?.48:.51)*hh)*m+(y-secs[secs.length-1].a)*px1}
+     else{Z=Math.min(zw/(port?4.9:5.3),zh/4.1,port?1e9:.4*u/px1)*px1*(key==='processo'?s/ps[1][2]:1);X=cx+(j-1)*1.34*Z;Y=cy+(y0-ps[1][1])*Z}
+    }
+    return[X,Y,Z,r]};
    ptr.sx+=((ptr.x>5?0:ptr.x)-ptr.sx)*.06;ptr.sy+=((ptr.y>5?0:ptr.y)-ptr.sy)*.06;
    const e=ss(tr);
    B.forEach((b,j)=>{
-    const f=n=>mix(mix(a1[j][n],a2[j][n],inT),c1[j][n],e),d=1+j*.13;
-    const tx=f(0)*hw,ty=f(1)*hh,s=f(2)*u;
+    const p1=at(A.k,a1,j),p2=at(A.k,a2,j),p3=C?at(C.k,c1,j):p1,f=n=>mix(mix(p1[n],p2[n],inT),p3[n],e),d=1+j*.13;
+    const tx=f(0),ty=f(1),s=f(2);
     // o mouse empurra o balão, que volta devagar
     let px=0,py=0;if(ptr.x<5&&!calm){const dx=tx-ptr.x*hw,dy=ty-ptr.y*hh,dd=Math.hypot(dx,dy)||1,p=cl(1-dd/(s*2.4))*s*.7;px=dx/dd*p;py=dy/dd*p}
     b.v.x+=(px-b.v.x)*.07;b.v.y+=(py-b.v.y)*.07;
